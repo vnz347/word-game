@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FUSION — two words walk in, one word walks out</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Title screen -->
+  <section id="screen-title" class="screen">
+    <p class="kicker">A WORD GAME PEOPLE WANT TO PLAY</p>
+    <h1 class="logo">FUS<span class="logo-i">I</span>ON</h1>
+    <p class="tagline">Two words walk in.<br>One word walks out.</p>
+    <div class="title-diagram" aria-hidden="true">
+      <span class="mini-word"><b class="keep-a">C</b><b class="keep-a">H</b><b class="keep-a">I</b><b class="keep-a">L</b><b class="keep-a">L</b></span>
+      <span class="mini-plus">+</span>
+      <span class="mini-word"><b class="drop">R</b><b class="drop">E</b><b class="drop">L</b><b class="keep-b">A</b><b class="keep-b">X</b></span>
+      <span class="mini-arrow">→</span>
+      <span class="mini-word"><b class="keep-a">C</b><b class="keep-a">H</b><b class="keep-a">I</b><b class="keep-a">L</b><b class="keep-a">L</b><b class="keep-b">A</b><b class="keep-b">X</b></span>
+    </div>
+    <p class="title-sub">CHILL + RELAX = <strong>CHILLAX</strong> — fuse 10 pairs of words before your lives run out.</p>
+    <div class="btn-row">
+      <button id="btn-howto" class="btn btn-ghost" type="button">How to play</button>
+      <button id="btn-start" class="btn btn-primary" type="button">Start fusing</button>
+    </div>
+    <p class="foot">10 rounds · 3 lives · 30 seconds a round · keyboard or mouse</p>
+  </section>
+
+  <!-- How-to-play screen -->
+  <section id="screen-howto" class="screen" hidden>
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li><strong>Two words are given.</strong> Keep the start of the first and the end of the second — the middle melts away.</li>
+      <li><strong>Read the clue.</strong> It defines the fused word you are making.</li>
+      <li><strong>Type the fused word</strong> with your keyboard or the keys below, then press Enter.</li>
+      <li><strong>Feedback on every guess:</strong> <span class="swatch swatch-right">green</span> = right letter, right spot · <span class="swatch swatch-present">yellow</span> = in the word, wrong spot · <span class="swatch swatch-absent">grey</span> = not in the word. You get 3 tries a round.</li>
+      <li><strong>Stuck?</strong> A hint reveals one letter (−15 points). Run out of time or tries and you lose a life.</li>
+    </ol>
+    <div class="example">
+      <p class="example-title">Example — fuse these two:</p>
+      <div class="fusion" id="howto-fusion"></div>
+      <p class="example-clue">Clue: “To unwind, completely”</p>
+      <p class="example-answer">CHILL + RELAX = <strong>CHILLAX</strong></p>
+    </div>
+    <div class="btn-row">
+      <button id="btn-howto-back" class="btn btn-ghost" type="button">Back</button>
+      <button id="btn-howto-start" class="btn btn-primary" type="button">Start fusing</button>
+    </div>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-item"><span class="hud-label">ROUND</span><span id="hud-round" class="hud-value">1/10</span></div>
+      <div class="hud-item"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-item"><span class="hud-label">LIVES</span><span id="hud-lives" class="hud-value lives">♥♥♥</span></div>
+      <button id="btn-mute" class="btn btn-small" type="button" aria-label="Toggle sound">♪</button>
+    </header>
+    <div class="timer"><div id="timer-fill"></div></div>
+    <div class="fusion" id="play-fusion"></div>
+    <p class="clue">Clue: <span id="clue-text"></span></p>
+    <div id="answer-row" class="answer-row" aria-label="Your fused word"></div>
+    <p id="message" class="message" role="status"></p>
+    <div id="attempts" class="attempts" aria-label="Past guesses"></div>
+    <div class="controls">
+      <div id="keyboard" class="keyboard"></div>
+      <div class="action-row">
+        <button id="btn-hint" class="btn btn-ghost" type="button">Hint (−15)</button>
+        <button id="btn-submit" class="btn btn-primary" type="button">Fuse it ↵</button>
+        <button id="btn-next" class="btn btn-primary" type="button" hidden>Next word →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- End screen -->
+  <section id="screen-end" class="screen" hidden>
+    <h2 id="end-title">Fused them all!</h2>
+    <p id="end-stars" class="stars" aria-label="Stars earned">★★★</p>
+    <p class="end-score">Score <strong id="end-score">0</strong></p>
+    <p id="end-detail" class="end-detail"></p>
+    <p id="end-best" class="end-best"></p>
+    <div class="btn-row">
+      <button id="btn-again" class="btn btn-primary" type="button">Play again</button>
+    </div>
+    <p class="foot">FUSION — two words walk in, one word walks out.</p>
+  </section>
+
+</div>
+<p id="status" role="status" aria-live="polite" class="sr-only"></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
